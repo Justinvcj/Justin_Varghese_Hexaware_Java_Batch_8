@@ -1,0 +1,24 @@
+=== Q09: Bank Manual-Review Queue & Adjustment Stack (From Scratch) ===
+
+Part A - Manual-Review Backlog (FIFO Queue - Circular Array):
+  Next to review : TXN001001 - Possible duplicate FreshMart $425.00
+  Reviewed (1st) : TXN001001 - Possible duplicate FreshMart $425.00
+  Reviewed       : TXN050001 - Same-second TechStore $1299.00
+  Reviewed       : TXN075001 - Boundary 60s CityCafe $75.00
+  Reviewed       : TXN091234 - High-value SkyTravel $2499.00
+
+Part B - Reverse Last Adjustment (LIFO Stack - Singly Linked List):
+  APPLY   : ACC99001: Waive late fee +15.00 (stack size=1)
+  APPLY   : ACC99001: Refund duplicate TXN001001 +425.00 (stack size=2)
+  APPLY   : ACC99002: Temporary hold -1299.00 (stack size=3)
+  LATEST  : ACC99002: Temporary hold -1299.00
+  REVERSE : ACC99002: Temporary hold -1299.00  <-- last in, first reversed
+  REVERSE : ACC99001: Refund duplicate TXN001001 +425.00
+  REVERSE : ACC99001: Waive late fee +15.00
+
+Edge-Case Validation:
+  Empty queue dequeue -> caught NoSuchElementException: Manual-review queue is empty
+  Empty stack pop     -> caught NoSuchElementException: No adjustments left to reverse
+  Null stack push     -> caught IllegalArgumentException: Adjustment description cannot be null or blank
+
+Complexity: Queue enqueue/dequeue O(1) amortized; Stack push/pop O(1) worst-case; Space O(n).

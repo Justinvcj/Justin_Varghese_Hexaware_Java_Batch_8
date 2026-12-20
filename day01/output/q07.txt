@@ -1,0 +1,46 @@
+=== Q07: Statement Sort & Stability Demonstration ===
+
+Original Statement (unordered by date, ledger order #1..#6):
+  #1 TXN101 | 2026-12-14 10:00:00 | ATM Withdrawal A     | -500.00
+  #2 TXN102 | 2026-12-14 10:00:00 | ATM Fee Charge       | -20.00
+  #3 TXN103 | 2026-12-14 09:30:00 | CityCafe Purchase    | -150.00
+  #4 TXN104 | 2026-12-14 09:30:00 | CityCafe Tip         | -25.00
+  #5 TXN105 | 2026-12-14 08:15:00 | Salary Credit        | +50000.00
+  #6 TXN106 | 2026-12-14 11:45:00 | MetroFuel            | -1200.00
+
+After Insertion Sort (STABLE):
+  #5 TXN105 | 2026-12-14 08:15:00 | Salary Credit        | +50000.00
+  #3 TXN103 | 2026-12-14 09:30:00 | CityCafe Purchase    | -150.00
+  #4 TXN104 | 2026-12-14 09:30:00 | CityCafe Tip         | -25.00
+  #1 TXN101 | 2026-12-14 10:00:00 | ATM Withdrawal A     | -500.00
+  #2 TXN102 | 2026-12-14 10:00:00 | ATM Fee Charge       | -20.00
+  #6 TXN106 | 2026-12-14 11:45:00 | MetroFuel            | -1200.00
+
+After Merge Sort (STABLE):
+  #5 TXN105 | 2026-12-14 08:15:00 | Salary Credit        | +50000.00
+  #3 TXN103 | 2026-12-14 09:30:00 | CityCafe Purchase    | -150.00
+  #4 TXN104 | 2026-12-14 09:30:00 | CityCafe Tip         | -25.00
+  #1 TXN101 | 2026-12-14 10:00:00 | ATM Withdrawal A     | -500.00
+  #2 TXN102 | 2026-12-14 10:00:00 | ATM Fee Charge       | -20.00
+  #6 TXN106 | 2026-12-14 11:45:00 | MetroFuel            | -1200.00
+
+After Selection Sort (UNSTABLE contrast):
+  #5 TXN105 | 2026-12-14 08:15:00 | Salary Credit        | +50000.00
+  #3 TXN103 | 2026-12-14 09:30:00 | CityCafe Purchase    | -150.00
+  #4 TXN104 | 2026-12-14 09:30:00 | CityCafe Tip         | -25.00
+  #2 TXN102 | 2026-12-14 10:00:00 | ATM Fee Charge       | -20.00
+  #1 TXN101 | 2026-12-14 10:00:00 | ATM Withdrawal A     | -500.00
+  #6 TXN106 | 2026-12-14 11:45:00 | MetroFuel            | -1200.00
+
+Stability Check (relative order preserved for equal timestamps?):
+  Insertion Sort : true
+  Merge Sort     : true
+  Selection Sort : false
+
+Why Stability Matters in Banking:
+  When two entries share the exact same timestamp (e.g. TXN101 withdrawal #1
+  and TXN102 fee #2 at 10:00:00), a stable sort guarantees the fee stays AFTER
+  the withdrawal. An unstable sort (like Selection Sort above) swapped #1 and #2,
+  which corrupts statement audit order and step-by-step running balances.
+
+Edge-Case Validation: empty statement sorted safely (len=0).

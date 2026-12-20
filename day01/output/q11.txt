@@ -1,0 +1,16 @@
+=== Q11: Hospital Patient Search Benchmark ===
+Loaded file  : day01\data\patients.csv
+Record count : 20000
+
+1,000 Look-ups (900 found + 100 missing) on 20000 patients:
+  Linear Search : 56.246 ms total | 56.25 us/lookup | avg 10813.7 cmp | hits=900
+  Binary Search : 0.707 ms total | 0.71 us/lookup | avg 13.6 cmp | hits=900
+  Speedup       : 79.6x faster (797.6x fewer comparisons)
+
+Sample Lookup (PAT12345): PAT12345 | Kabir Patel | urgency=4 | slot=11:30 [13 binary comparisons]
+
+Explanation: Linear search takes O(n) per lookup (~11,000 checks average with 10% misses),
+so 1,000 lookups do ~11 million comparisons. Binary search takes O(log n) (<= 15 checks),
+so 1,000 lookups do ~14,000 comparisons total. Trade-off: data must stay sorted by patientId.
+
+Edge-Case Validation: blank ID -> index=-1

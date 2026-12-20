@@ -1,0 +1,33 @@
+=== Q15: Doctor Appointment Scheduling - DP vs Greedy ===
+
+Available Appointment Slots:
+  A1[09:00-12:00 (180m)]
+  A2[09:30-10:30 (60m)]
+  A3[10:30-11:30 (60m)]
+  A4[11:30-12:30 (60m)]
+  A5[10:15-10:45 (30m)]
+  A6[12:30-13:30 (60m)]
+  A7[11:30-14:00 (150m)]
+  A8[13:30-14:30 (60m)]
+
+Part A - Objective: MAXIMUM NUMBER OF APPOINTMENTS (unweighted count)
+  DP (optimal)               : count=5, totalMin=300, slots=[A2[09:30-10:30 (60m)], A3[10:30-11:30 (60m)], A4[11:30-12:30 (60m)], A6[12:30-13:30 (60m)], A8[13:30-14:30 (60m)]]
+  Greedy (earliest finish)   : count=5, totalMin=300, slots=[A2[09:30-10:30 (60m)], A3[10:30-11:30 (60m)], A4[11:30-12:30 (60m)], A6[12:30-13:30 (60m)], A8[13:30-14:30 (60m)]]
+  Greedy (earliest start)    : count=3, totalMin=300, slots=[A1[09:00-12:00 (180m)], A6[12:30-13:30 (60m)], A8[13:30-14:30 (60m)]]
+  Greedy (shortest duration) : count=4, totalMin=210, slots=[A5[10:15-10:45 (30m)], A4[11:30-12:30 (60m)], A6[12:30-13:30 (60m)], A8[13:30-14:30 (60m)]]
+
+Part B - BONUS Objective: MAXIMUM TOTAL CONSULTATION MINUTES (weighted)
+  Slots: [W1[09:00-09:30 (30m)], W2[09:15-11:30 (135m)], W3[09:30-10:00 (30m)]]
+  Greedy (earliest finish)   : count=2, totalMin=60, slots=[W1[09:00-09:30 (30m)], W3[09:30-10:00 (30m)]]
+  DP (weighted optimal)      : count=1, totalMin=135, slots=[W2[09:15-11:30 (135m)]]
+
+Key Insight:
+  1. When maximizing COUNT (literal question), DP and Greedy-Earliest-Finish BOTH find
+     the optimum (5 slots), while Earliest-Start (3) and Shortest-Duration (4) fail.
+  2. When maximizing TOTAL DURATION (weighted slots), even Earliest-Finish Greedy fails
+     (60m vs DP's 135m above) because it ignores how much time each slot yields.
+  Complexity: DP with binary search is O(n log n) time, O(n) space.
+
+Edge-Case Validation:
+  Empty shift -> count=0, totalMin=0, slots=[]
+  Invalid slot (end<=start) -> caught IllegalArgumentException: End time must be after start time for BAD

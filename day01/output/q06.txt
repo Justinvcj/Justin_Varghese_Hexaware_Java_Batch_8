@@ -1,0 +1,19 @@
+=== Q06: Transaction ID Search Comparison Counts ===
+Loaded file  : day01\data\transactions.csv
+Record count : 100000
+
+Case                   Binary Search      Linear Search     
+------------------------------------------------------------
+Best case (found)      1 (TXN050000)      1 (TXN000001)     
+Average case (found)   15.69              50000.50          
+Worst case (found)     17 (TXN000002)     100000 (TXN100000)
+Not found (TXN999999)  17                 100000            
+
+Theoretical binary max floor(log2(100000)) + 1 = 17
+Full 100,000 binary lookups : 12.619 ms total (0.126 us/lookup)
+1,000 sampled linear lookups: 140.273 ms total (140.273 us/lookup, avg 49951.0 cmp)
+Average comparison reduction: 3186.9x fewer comparisons with Binary Search
+
+Edge-Case Validation:
+  Null target  -> index=-1
+  Empty array  -> index=-1

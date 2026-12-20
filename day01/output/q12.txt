@@ -1,0 +1,30 @@
+=== Q12: Hospital Appointment Sort (Selection Sort vs Quick Sort) ===
+
+Part A - Selection Sort Pass-by-Pass Trace (sort key: urgency, arrivalMinute):
+  Initial: [A1(u3,t40), A2(u1,t55), A3(u2,t15), A4(u1,t20), A5(u4,t10), A6(u2,t5)]
+  Pass 1 (min picked into idx 0): [A4(u1,t20), A2(u1,t55), A3(u2,t15), A1(u3,t40), A5(u4,t10), A6(u2,t5)]
+  Pass 2 (min picked into idx 1): [A4(u1,t20), A2(u1,t55), A3(u2,t15), A1(u3,t40), A5(u4,t10), A6(u2,t5)]
+  Pass 3 (min picked into idx 2): [A4(u1,t20), A2(u1,t55), A6(u2,t5), A1(u3,t40), A5(u4,t10), A3(u2,t15)]
+  Pass 4 (min picked into idx 3): [A4(u1,t20), A2(u1,t55), A6(u2,t5), A3(u2,t15), A5(u4,t10), A1(u3,t40)]
+  Pass 5 (min picked into idx 4): [A4(u1,t20), A2(u1,t55), A6(u2,t5), A3(u2,t15), A1(u3,t40), A5(u4,t10)]
+
+Part B - Benchmark on 20003 appointments:
+Algorithm          Time (ms)    Comparisons      Swaps        Sorted? 
+--------------------------------------------------------------------
+Selection Sort     585.090      200050003        19982        true    
+Quick Sort         5.413        373922           82675        true    
+
+First 5 Appointments After Quick Sort:
+  #1 APT19664(u1,t0) patient=PAT19664 slot=14:30
+  #2 APT02089(u1,t0) patient=PAT02089 slot=11:30
+  #3 APT12756(u1,t0) patient=PAT12756 slot=11:30
+  #4 APT13703(u1,t0) patient=PAT13703 slot=16:00
+  #5 APT13182(u1,t0) patient=PAT13182 slot=10:30
+
+Key Takeaway (Swaps vs Time):
+  Selection Sort performs FAR fewer swaps (at most n - 1 = 20002), useful only when
+  writing/moving records is very expensive (e.g. flash memory). However, its O(n^2)
+  comparisons (~200050003) make it dramatically slower than Quick Sort's O(n log n).
+  Note: Neither standard Selection Sort nor Quick Sort is stable.
+
+Edge-Case Validation: single-item quick sort safe (sorted=true).

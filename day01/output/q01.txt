@@ -1,0 +1,26 @@
+=== Q01: Retail Order Search Benchmark ===
+Loaded file  : day01\data\orders.csv
+Record count : 50000
+
+Single-Lookup Comparison Counts:
+Case                       Target ID   Linear Cmp   Binary Cmp  
+-----------------------------------------------------------------
+First (best for linear)    ORD000001   1            15          
+Middle (best for binary)   ORD025000   25000        1           
+Last (worst for linear)    ORD050000   50000        16          
+Not Found                  ORD999999   50000        16          
+
+Sample Lookup (ORD025000): ORD025000 | CUST9003 | 899.00 | 2026-12-14 15:56:10 [found in 1 binary comparisons]
+
+Benchmark: 2000 random lookups over 50000 orders
+Linear Search : 276.616 ms total | 138.31 us/lookup | avg 25275.9 comparisons
+Binary Search : 1.165 ms total | 0.58 us/lookup | avg 14.7 comparisons
+Speedup       : 237.5x faster (1722.3x fewer comparisons)
+
+Edge-Case Validation:
+  Null target  -> index=-1
+  Blank target -> index=-1
+  Empty array  -> index=-1
+
+Explanation: On 50,000 sorted records, linear search checks ~25,000 items on average O(n),
+while binary search halves the range each step and needs at most 16 comparisons O(log n).

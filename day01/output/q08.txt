@@ -1,0 +1,19 @@
+=== Q08: Duplicate Card Posting Detector ===
+Loaded transactions: 100000
+Window: <= 60 seconds | Found: 3 duplicate(s) | Time: 38.406 ms
+
+  TXN001000 & TXN001001 | ACC99001 | 425.00 | FreshMart  | 2026-12-14 10:15:40 vs 2026-12-14 10:16:10 | gap=30s
+  TXN050000 & TXN050001 | ACC99002 | 1299.00 | TechStore  | 2026-12-14 14:30:00 vs 2026-12-14 14:30:00 | gap=0s
+  TXN075000 & TXN075001 | ACC99003 | 75.00 | CityCafe   | 2026-12-14 17:05:00 vs 2026-12-14 17:06:00 | gap=60s
+
+Boundary Verification:
+  TXN001000 & TXN001001 (30s cross-minute) -> FLAGGED
+  TXN050000 & TXN050001 (0s exact tie)     -> FLAGGED
+  TXN075000 & TXN075001 (60s exact limit)  -> FLAGGED
+  TXN088888 & TXN088889 (61s outside)      -> NOT FLAGGED
+
+Why HashMap: Brute-force pairwise checking on 100,000 rows needs ~5 billion comparisons.
+HashMap with composite key accountId|amountCents|merchant runs in O(n) average time,
+O(n) space, and handles unsorted posting timestamps across minute boundaries.
+
+Edge-Case Validation: negative window (-5) -> 0 matches

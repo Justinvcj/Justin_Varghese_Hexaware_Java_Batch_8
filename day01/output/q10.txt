@@ -1,0 +1,18 @@
+=== Q10: Min & Max Transaction Amount (Divide-and-Conquer vs Brute Force) ===
+Loaded transactions: 100000
+
+Approach               Min (ID)           Max (ID)           Comparisons    Time (ms)   
+---------------------------------------------------------------------------------------
+Brute Force Scan       1.00 (TXN012345)   9999.99 (TXN098765) 199998         0.047       
+Divide and Conquer     1.00 (TXN012345)   9999.99 (TXN098765) 165534         1.563       
+
+Comparison savings : 34464 fewer comparisons (17.23% less than brute-force)
+Exact match check  : true
+Note on wall-clock : Both are O(n). Brute-force often matches or slightly beats recursive
+D&C in raw nanoseconds because it avoids call-stack frames and result-object allocation,
+even though midpoint D&C does significantly fewer element comparisons.
+Tip: exact 3n/2 - 2 (149,998 for n=100,000) occurs when n is a power of 2 or elements are paired.
+
+Edge-Case Validation:
+  Single item -> min=50.00, max=50.00, cmp=0
+  Empty array -> caught IllegalArgumentException: Input arrays must be non-empty and equal length
