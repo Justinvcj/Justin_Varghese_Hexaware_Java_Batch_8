@@ -1,6 +1,2 @@
-# Study guides are local teaching notes only - never commit or push
 **/STUDY_GUIDE.md
-
-# Compiled Java bytecode and temp files
 *.class
-day01/bin/
