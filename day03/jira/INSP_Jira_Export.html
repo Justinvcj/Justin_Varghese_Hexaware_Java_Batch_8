@@ -1,0 +1,1662 @@
+<html
+        xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<title>Jira</title>
+<style type="text/css">
+table {
+    mso-displayed-decimal-separator:"\.";
+    mso-displayed-thousand-separator:"\,";
+}
+body
+{
+    margin: 0px;
+    font-size: 12px;
+    font-family: Arial, sans-serif;
+    color:black;
+}
+
+</style>
+<META HTTP-EQUIV="Content-Type" Content="application/vnd.ms-excel; charset=UTF-8">
+<!-- JRA-7598 - ensure fields (e.g. description) occupy only one cell - even fields containing newlines. -->
+<!--
+Vertical align all cells to the top, in order to align all issue rows of issuetable to the top,
+since Excel does not use or save the css files it is hardcoded here.
+-->
+<style>
+@page
+{
+mso-page-orientation:landscape;
+margin:.25in .25in .5in .25in;
+mso-header-margin:.5in;
+mso-footer-margin:.25in;
+mso-footer-data:"&R&P of &N";
+mso-horizontal-page-align:center;
+mso-vertical-page-align:center;
+}
+
+td.issuekey,
+td.issuetype,
+td.status {
+    mso-style-parent: "";
+    mso-number-format: \@;
+    text-align: left;
+}
+br
+{
+    mso-data-placement:same-cell;
+}
+
+td
+{
+    vertical-align: top;
+}
+</style>
+
+<!--[if gte mso 9]><xml>
+<x:ExcelWorkbook>
+<x:ExcelWorksheets>
+<x:ExcelWorksheet>
+<x:Name>general_report</x:Name>
+<x:WorksheetOptions>
+<x:Print>
+<x:ValidPrinterInfo/>
+</x:Print>
+</x:WorksheetOptions>
+</x:ExcelWorksheet>
+</x:ExcelWorksheets>
+</x:ExcelWorkbook>
+</xml><![endif]-->
+</head>
+<body>
+
+<table border="1">
+    <tr bgcolor="#205081" height="30">
+        <td colspan="46">
+            <img src="https://justinvcj-stallion.atlassian.net/images/icon-jira-family-logo.png" width="57" height="30" border="0" alt="Jira">
+        </td>
+    </tr>
+    <tr>
+        <td colspan="46">
+            <a href="https://justinvcj-stallion.atlassian.net/issues/?jql=project+%3D+INSP+ORDER+BY+cf%5B10019%5D+ASC">Jira</a>
+        </td>
+    </tr>
+    <tr>
+                <td colspan="46">
+            Displaying <strong>18</strong> issues at <strong>21/Dec/26 11:00 PM</strong>.
+        </td>
+    </tr>
+</table>
+
+
+
+
+                                        <table id="issuetable" class="aui " border="1" cellpadding="3" cellspacing="1" width="100%">
+                            <thead>
+        <tr class="rowHeader">
+                            
+                                                            <th class="colHeaderLink headerrow-statuscategorychangedate" data-id="statuscategorychangedate">
+                                                                                        Status category changed
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-issuetype" data-id="issuetype">
+                                                                                        Issue Type
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-issuekey" data-id="issuekey">
+                                                                                        Key
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-timespent" data-id="timespent">
+                                                                                        Time Spent
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-timeoriginalestimate" data-id="timeoriginalestimate">
+                                                                                        Original estimate
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-project" data-id="project">
+                                                                                        Project
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-description" data-id="description">
+                                                                                        Description
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-fixVersions" data-id="fixVersions">
+                                                                                        Fix versions
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-statusCategory" data-id="statusCategory">
+                                                                                        Status category
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-aggregatetimespent" data-id="aggregatetimespent">
+                                                                                        Σ Time Spent
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-parent" data-id="parent">
+                                                                                        Parent
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-resolution" data-id="resolution">
+                                                                                        Resolution
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-customfield_10015" data-id="customfield_10015">
+                                                                                        Start date
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-security" data-id="security">
+                                                                                        Security Level
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-aggregatetimeestimate" data-id="aggregatetimeestimate">
+                                                                                        Σ Remaining Estimate
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-resolutiondate" data-id="resolutiondate">
+                                                                                        Resolved
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-workratio" data-id="workratio">
+                                                                                        Work Ratio
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-summary" data-id="summary">
+                                                                                        Summary
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-watches" data-id="watches">
+                                                                                        Watchers
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-lastViewed" data-id="lastViewed">
+                                                                                        Last Viewed
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-thumbnail" data-id="thumbnail">
+                                                                                        Images
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-creator" data-id="creator">
+                                                                                        Creator
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-subtasks" data-id="subtasks">
+                                                                                        Sub-tasks
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-softArchived" data-id="softArchived">
+                                                                                        Archived
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-created" data-id="created">
+                                                                                        Created
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-customfield_10020" data-id="customfield_10020">
+                                                                                        Sprint
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-customfield_10021" data-id="customfield_10021">
+                                                                                        Flagged
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-reporter" data-id="reporter">
+                                                                                        Reporter
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-aggregateprogress" data-id="aggregateprogress">
+                                                                                        Σ Progress
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-customfield_10000" data-id="customfield_10000">
+                                                                                        Development
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-priority" data-id="priority">
+                                                                                        Priority
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-customfield_10001" data-id="customfield_10001">
+                                                                                        Team
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-labels" data-id="labels">
+                                                                                        Labels
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-customfield_10016" data-id="customfield_10016">
+                                                                                        Story point estimate
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-customfield_10017" data-id="customfield_10017">
+                                                                                        Issue color
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-environment" data-id="environment">
+                                                                                        Environment
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-customfield_10019" data-id="customfield_10019">
+                                                                                        Rank
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-timeestimate" data-id="timeestimate">
+                                                                                        Remaining Estimate
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-aggregatetimeoriginalestimate" data-id="aggregatetimeoriginalestimate">
+                                                                                        Σ Original Estimate
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-duedate" data-id="duedate">
+                                                                                        Due date
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-progress" data-id="progress">
+                                                                                        Progress
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-issuelinks" data-id="issuelinks">
+                                                                                        Linked Issues
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-votes" data-id="votes">
+                                                                                        Votes
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-assignee" data-id="assignee">
+                                                                                        Assignee
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-updated" data-id="updated">
+                                                                                        Updated
+                                                                                </th>
+                                                                
+                                                            <th class="colHeaderLink headerrow-status" data-id="status">
+                                                                                        Status
+                                                                                </th>
+                                                                    </tr>
+    </thead>
+    <tbody>
+    
+
+                <tr id="issuerow10062" rel="10062" data-issuekey="INSP-1" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:10 PM </td>
+                                            <td class="issuetype">    Epic
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-1" href="https://justinvcj-stallion.atlassian.net/browse/INSP-1">INSP-1</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            Customers can enter and submit new insurance claims online.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-blue-gray
+            jira-issue-status-lozenge-max-width-medium">To Do</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent"></td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                Claim Registration
+    </p>
+</td>
+                                            <td class="watches">1</td>
+                                            <td class="lastViewed"> &nbsp; </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020"></td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           Highest
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016"></td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000dl:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:10 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-blue-gray jira-issue-status-lozenge-new aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;To Do&lt;/span&gt;">To Do</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10063" rel="10063" data-issuekey="INSP-2" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:10 PM </td>
+                                            <td class="issuetype">    Epic
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-2" href="https://justinvcj-stallion.atlassian.net/browse/INSP-2">INSP-2</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            Customers can attach bills and supporting proof securely.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-blue-gray
+            jira-issue-status-lozenge-max-width-medium">To Do</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent"></td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                Document Upload
+    </p>
+</td>
+                                            <td class="watches">1</td>
+                                            <td class="lastViewed"> &nbsp; </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020"></td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           High
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016"></td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000dn:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:10 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-blue-gray jira-issue-status-lozenge-new aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;To Do&lt;/span&gt;">To Do</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10064" rel="10064" data-issuekey="INSP-3" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:10 PM </td>
+                                            <td class="issuetype">    Epic
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-3" href="https://justinvcj-stallion.atlassian.net/browse/INSP-3">INSP-3</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            Customers can track review progress and request callbacks.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-blue-gray
+            jira-issue-status-lozenge-max-width-medium">To Do</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent"></td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                Claim Tracking
+    </p>
+</td>
+                                            <td class="watches">1</td>
+                                            <td class="lastViewed"> &nbsp; </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020"></td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           High
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016"></td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000dw:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:10 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-blue-gray jira-issue-status-lozenge-new aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;To Do&lt;/span&gt;">To Do</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10065" rel="10065" data-issuekey="INSP-4" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:10 PM </td>
+                                            <td class="issuetype">    Epic
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-4" href="https://justinvcj-stallion.atlassian.net/browse/INSP-4">INSP-4</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            Customers receive SMS and email updates on decisions and payouts.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-blue-gray
+            jira-issue-status-lozenge-max-width-medium">To Do</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent"></td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                Settlement Notifications
+    </p>
+</td>
+                                            <td class="watches">1</td>
+                                            <td class="lastViewed"> &nbsp; </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020"></td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           Medium
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016"></td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000dx:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:10 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-blue-gray jira-issue-status-lozenge-new aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;To Do&lt;/span&gt;">To Do</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10070" rel="10070" data-issuekey="INSP-9" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:10 PM </td>
+                                            <td class="issuetype">    Story
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-9" href="https://justinvcj-stallion.atlassian.net/browse/INSP-9">INSP-9</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            As a policyholder, I want to upload PDF, JPG, or PNG bills up to 10 MB, so that the adjuster can verify my expenses.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-blue-gray
+            jira-issue-status-lozenge-max-width-medium">To Do</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent">            Document Upload
+    </td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                Upload PDF or image claim proof
+    </p>
+</td>
+                                            <td class="watches">0</td>
+                                            <td class="lastViewed"> &nbsp; </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020"></td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           Highest
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016">    5
+</td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000fb:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:10 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-blue-gray jira-issue-status-lozenge-new aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;To Do&lt;/span&gt;">To Do</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10071" rel="10071" data-issuekey="INSP-10" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:10 PM </td>
+                                            <td class="issuetype">    Story
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-10" href="https://justinvcj-stallion.atlassian.net/browse/INSP-10">INSP-10</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            As a policyholder, I want to preview or remove an uploaded file before final submission, so that I do not send the wrong document.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-blue-gray
+            jira-issue-status-lozenge-max-width-medium">To Do</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent">            Document Upload
+    </td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                Preview and delete uploaded files
+    </p>
+</td>
+                                            <td class="watches">0</td>
+                                            <td class="lastViewed"> &nbsp; </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020"></td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           Medium
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016">    2
+</td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000fo:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:10 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-blue-gray jira-issue-status-lozenge-new aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;To Do&lt;/span&gt;">To Do</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10072" rel="10072" data-issuekey="INSP-11" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:10 PM </td>
+                                            <td class="issuetype">    Story
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-11" href="https://justinvcj-stallion.atlassian.net/browse/INSP-11">INSP-11</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            As a policyholder, I want to attach extra proof requested by an adjuster to my existing claim, so that review can continue quickly.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-blue-gray
+            jira-issue-status-lozenge-max-width-medium">To Do</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent">            Document Upload
+    </td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                Upload missing documents after review request
+    </p>
+</td>
+                                            <td class="watches">0</td>
+                                            <td class="lastViewed"> &nbsp; </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020"></td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           High
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016">    3
+</td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000ft:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:10 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-blue-gray jira-issue-status-lozenge-new aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;To Do&lt;/span&gt;">To Do</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10073" rel="10073" data-issuekey="INSP-12" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:10 PM </td>
+                                            <td class="issuetype">    Story
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-12" href="https://justinvcj-stallion.atlassian.net/browse/INSP-12">INSP-12</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            As a policyholder, I want to see all my claims with their current status, so that I have one place to check progress.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-blue-gray
+            jira-issue-status-lozenge-max-width-medium">To Do</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent">            Claim Tracking
+    </td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                View list of my submitted claims
+    </p>
+</td>
+                                            <td class="watches">0</td>
+                                            <td class="lastViewed"> &nbsp; </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020"></td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           High
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016">    2
+</td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000g5:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:10 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-blue-gray jira-issue-status-lozenge-new aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;To Do&lt;/span&gt;">To Do</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10074" rel="10074" data-issuekey="INSP-13" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:10 PM </td>
+                                            <td class="issuetype">    Story
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-13" href="https://justinvcj-stallion.atlassian.net/browse/INSP-13">INSP-13</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            As a policyholder, I want to open a claim and see each completed stage with date, so that I know where my claim is stuck.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-blue-gray
+            jira-issue-status-lozenge-max-width-medium">To Do</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent">            Claim Tracking
+    </td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                View claim status timeline
+    </p>
+</td>
+                                            <td class="watches">0</td>
+                                            <td class="lastViewed"> &nbsp; </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020"></td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           Medium
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016">    3
+</td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000g9:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:10 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-blue-gray jira-issue-status-lozenge-new aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;To Do&lt;/span&gt;">To Do</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10075" rel="10075" data-issuekey="INSP-14" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:10 PM </td>
+                                            <td class="issuetype">    Story
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-14" href="https://justinvcj-stallion.atlassian.net/browse/INSP-14">INSP-14</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            As a policyholder, I want to read clear reviewer remarks when a claim is queried or rejected, so that I know what to do next.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-blue-gray
+            jira-issue-status-lozenge-max-width-medium">To Do</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent">            Claim Tracking
+    </td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                View rejection or query remarks
+    </p>
+</td>
+                                            <td class="watches">0</td>
+                                            <td class="lastViewed"> &nbsp; </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020"></td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           High
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016">    2
+</td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000gk:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:10 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-blue-gray jira-issue-status-lozenge-new aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;To Do&lt;/span&gt;">To Do</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10076" rel="10076" data-issuekey="INSP-15" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:10 PM </td>
+                                            <td class="issuetype">    Story
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-15" href="https://justinvcj-stallion.atlassian.net/browse/INSP-15">INSP-15</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            As a policyholder, I want an email confirmation with my claim ID right after submission, so that I have a written record.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-blue-gray
+            jira-issue-status-lozenge-max-width-medium">To Do</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent">            Settlement Notifications
+    </td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                Send email notification on claim submission
+    </p>
+</td>
+                                            <td class="watches">0</td>
+                                            <td class="lastViewed"> &nbsp; </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020"></td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           Medium
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016">    1
+</td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000gn:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:10 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-blue-gray jira-issue-status-lozenge-new aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;To Do&lt;/span&gt;">To Do</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10077" rel="10077" data-issuekey="INSP-16" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:10 PM </td>
+                                            <td class="issuetype">    Story
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-16" href="https://justinvcj-stallion.atlassian.net/browse/INSP-16">INSP-16</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            As a policyholder, I want an SMS whenever my claim moves to a new stage, so that I stay informed without logging in.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-blue-gray
+            jira-issue-status-lozenge-max-width-medium">To Do</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent">            Settlement Notifications
+    </td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                Send SMS alert on status change
+    </p>
+</td>
+                                            <td class="watches">0</td>
+                                            <td class="lastViewed"> &nbsp; </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020"></td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           Medium
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016">    2
+</td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000gx:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:10 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-blue-gray jira-issue-status-lozenge-new aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;To Do&lt;/span&gt;">To Do</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10078" rel="10078" data-issuekey="INSP-17" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:10 PM </td>
+                                            <td class="issuetype">    Story
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-17" href="https://justinvcj-stallion.atlassian.net/browse/INSP-17">INSP-17</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            As a policyholder, I want a final payout breakdown once my claim is settled, so that I can reconcile the credited amount.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-blue-gray
+            jira-issue-status-lozenge-max-width-medium">To Do</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent">            Settlement Notifications
+    </td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                Send settlement payout summary
+    </p>
+</td>
+                                            <td class="watches">0</td>
+                                            <td class="lastViewed"> &nbsp; </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020"></td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           Low
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016">    3
+</td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000gz:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:10 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-blue-gray jira-issue-status-lozenge-new aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;To Do&lt;/span&gt;">To Do</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10066" rel="10066" data-issuekey="INSP-5" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:10 PM </td>
+                                            <td class="issuetype">    Story
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-5" href="https://justinvcj-stallion.atlassian.net/browse/INSP-5">INSP-5</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            As a policyholder, I want to choose my active policy and enter the incident date and description, so that I can start a new claim.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-blue-gray
+            jira-issue-status-lozenge-max-width-medium">To Do</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent">            Claim Registration
+    </td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                Select policy and enter incident details
+    </p>
+</td>
+                                            <td class="watches">0</td>
+                                            <td class="lastViewed"> &nbsp; </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020">INSP Sprint 1</td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           Highest
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016">    3
+</td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000hg:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:34 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-blue-gray jira-issue-status-lozenge-new aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;To Do&lt;/span&gt;">To Do</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10067" rel="10067" data-issuekey="INSP-6" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:35 PM </td>
+                                            <td class="issuetype">    Story
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-6" href="https://justinvcj-stallion.atlassian.net/browse/INSP-6">INSP-6</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            As a policyholder, I want immediate error messages for missing or invalid claim fields, so that I can fix mistakes before submitting.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-yellow
+            jira-issue-status-lozenge-max-width-medium">In Progress</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent">            Claim Registration
+    </td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                Validate mandatory claim fields
+    </p>
+</td>
+                                            <td class="watches">0</td>
+                                            <td class="lastViewed"> 21/Dec/26 10:33 PM </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020">INSP Sprint 1</td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           Highest
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016">    2
+</td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000hi:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:35 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-yellow jira-issue-status-lozenge-indeterminate aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;In Progress&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;jira-issue-status-tooltip-desc&quot;&gt;This issue is being actively worked on at the moment by the assignee.&lt;/span&gt;">In Progress</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10068" rel="10068" data-issuekey="INSP-7" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:10 PM </td>
+                                            <td class="issuetype">    Story
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-7" href="https://justinvcj-stallion.atlassian.net/browse/INSP-7">INSP-7</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            As a policyholder, I want to submit my completed claim and receive a unique claim ID, so that I can track it later.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-blue-gray
+            jira-issue-status-lozenge-max-width-medium">To Do</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent">            Claim Registration
+    </td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                Submit claim and get reference ID
+    </p>
+</td>
+                                            <td class="watches">0</td>
+                                            <td class="lastViewed"> &nbsp; </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020">INSP Sprint 1</td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           Highest
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016">    3
+</td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000hk:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:35 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-blue-gray jira-issue-status-lozenge-new aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;In Review&lt;/span&gt;">In Review</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10069" rel="10069" data-issuekey="INSP-8" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:35 PM </td>
+                                            <td class="issuetype">    Story
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-8" href="https://justinvcj-stallion.atlassian.net/browse/INSP-8">INSP-8</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            As a policyholder, I want to save a partially filled claim as a draft, so that I can finish it when I have all details.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-green
+            jira-issue-status-lozenge-max-width-medium">Done</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent">            Claim Registration
+    </td>
+                                            <td class="resolution">    Done
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> 21/Dec/26 10:35 PM </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                Save draft claim for later
+    </p>
+</td>
+                                            <td class="watches">0</td>
+                                            <td class="lastViewed"> &nbsp; </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:10 PM </td>
+                                            <td class="customfield_10020">INSP Sprint 1</td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           Low
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016">    5
+</td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000hm:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:35 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-green jira-issue-status-lozenge-done aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;Done&lt;/span&gt;">Done</span>    </td>
+                    </tr>
+
+
+                <tr id="issuerow10080" rel="10080" data-issuekey="INSP-18" class="issuerow">
+                                            <td class="statuscategorychangedate"> 21/Dec/26 10:39 PM </td>
+                                            <td class="issuetype">    Task
+</td>
+                                            <td class="issuekey">
+
+    <a class="issue-link" data-issue-key="INSP-18" href="https://justinvcj-stallion.atlassian.net/browse/INSP-18">INSP-18</a>
+</td>
+                                            <td class="timespent"></td>
+                                            <td class="timeoriginalestimate"></td>
+                                            <td class="project">    Insurance Claims Portal
+</td>
+                                            <td class="description">            DEFINITION OF DONE (DoD) - INSURANCE CLAIMS PORTAL:<br/>
+<br/>
+# Code compiles and passes static checks.<br/>
+# Unit tests written and all tests pass.<br/>
+# Peer Pull Request reviewed and approved.<br/>
+# Acceptance criteria and validation errors verified.<br/>
+# Deployed to test environment cleanly.<br/>
+# Accepted by Product Owner at Sprint Review.<br/>
+<br/>
+Board workflow columns: To Do -&gt; In Progress -&gt; In Review -&gt; Done.
+    </td>
+                                            <td class="fixVersions">    &nbsp;
+</td>
+                                            <td class="statusCategory">
+    <span class="aui-lozenge aui-lozenge-subtle jira-issue-status-lozenge jira-issue-status-lozenge-blue-gray
+            jira-issue-status-lozenge-max-width-medium">To Do</span>
+</td>
+                                            <td class="aggregatetimespent"></td>
+                                            <td class="parent"></td>
+                                            <td class="resolution">    <em>Unresolved</em>
+</td>
+                                            <td class="customfield_10015"></td>
+                                            <td class="security"></td>
+                                            <td class="aggregatetimeestimate"></td>
+                                            <td class="resolutiondate"> &nbsp; </td>
+                                            <td class="workratio">&nbsp;
+</td>
+                                            <td class="summary"><p>
+                Definition of Done (DoD)
+    </p>
+</td>
+                                            <td class="watches">1</td>
+                                            <td class="lastViewed"> 21/Dec/26 10:40 PM </td>
+                                            <td class="thumbnail"></td>
+                                            <td class="creator">            Justin Varghese
+    </td>
+                                            <td class="subtasks"></td>
+                                            <td class="softArchived"><span>{&quot;isArchived&quot;:false,&quot;archivedBy&quot;:null}</span>
+</td>
+                                            <td class="created"> 21/Dec/26 10:39 PM </td>
+                                            <td class="customfield_10020"></td>
+                                            <td class="customfield_10021"></td>
+                                            <td class="reporter">            Justin Varghese
+    </td>
+                                            <td class="aggregateprogress"></td>
+                                            <td class="customfield_10000"></td>
+                                            <td class="priority">           Medium
+    </td>
+                                            <td class="customfield_10001">    None
+</td>
+                                            <td class="labels"></td>
+                                            <td class="customfield_10016"></td>
+                                            <td class="customfield_10017"></td>
+                                            <td class="environment"></td>
+                                            <td class="customfield_10019">      0|i000hn:
+  </td>
+                                            <td class="timeestimate"></td>
+                                            <td class="aggregatetimeoriginalestimate"></td>
+                                            <td class="duedate">    &nbsp;
+</td>
+                                            <td class="progress"></td>
+                                            <td class="issuelinks"></td>
+                                            <td class="votes">0</td>
+                                            <td class="assignee">    <em>Unassigned</em>
+</td>
+                                            <td class="updated"> 21/Dec/26 10:39 PM </td>
+                                            <td class="status">
+                <span class=" jira-issue-status-lozenge aui-lozenge jira-issue-status-lozenge-blue-gray jira-issue-status-lozenge-new aui-lozenge-subtle jira-issue-status-lozenge-max-width-medium" data-tooltip="&lt;span class=&quot;jira-issue-status-tooltip-title&quot;&gt;To Do&lt;/span&gt;">To Do</span>    </td>
+                    </tr>
+        </tbody>
+    </table>
+    <div class="end-of-stable-message"></div>
+            <table border="1" >
+<tr>
+    <td bgcolor="#dddddd" colspan="46"><font size="1">
+        Generated at Mon Dec 21 17:30:44 UTC 2026 by Justin Varghese using Jira 1001.0.0-SNAPSHOT#100300-rev:7575c251c2f22ef449a67110e804b5c6d3542680.
+    </font></td>
+</tr>
+</table>
+
+</body>
+</html>
